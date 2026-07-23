@@ -12,6 +12,9 @@ format = '[$user]($style)[@](bold)'
 style_user = 'bold green'
 # format = '[$user]($style) @ '
 
+[status]
+disabled = false
+
 [aws]
 symbol = "  "
 
@@ -34,6 +37,7 @@ read_only = " 󰌾"
 
 [docker_context]
 symbol = " "
+#only_with_files = true
 
 [elixir]
 symbol = " "
@@ -62,6 +66,9 @@ diverged = '[${ahead_count}⇡⇣${behind_count}](bold yellow)'
 format = "([\\[($ahead_behind)$all_status\\]]($style) )"
 windows_starship = '/mnt/c/Program Files/starship/bin/starship.exe'
 
+[git_metrics]
+disabled = false
+
 [golang]
 symbol = " "
 
@@ -89,6 +96,7 @@ symbol = " "
 
 [memory_usage]
 symbol = "󰍛 "
+# disabled = false
 
 [meson]
 symbol = "󰔷 "

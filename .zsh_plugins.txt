@@ -39,7 +39,7 @@ ohmyzsh/ohmyzsh path:plugins/zoxide
 
 # Add some programmer plugins
 # ohmyzsh/ohmyzsh path:plugins/git
-ohmyzsh/ohmyzsh path:plugins/golang
+# ohmyzsh/ohmyzsh path:plugins/golang
 #ohmyzsh/ohmyzsh path:plugins/python
 
 # or lighter-weight ones like zsh-utils
@@ -57,7 +57,8 @@ ohmyzsh/ohmyzsh path:plugins/golang
 # popular fish-like plugins
 mattmc3/zfunctions
 zsh-users/zsh-completions path:src kind:fpath
-zdharma-continuum/fast-syntax-highlighting kind:defer
+# TODO: Reenable this once I know why it's slow!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+#zdharma-continuum/fast-syntax-highlighting kind:defer
 #zsh-users/zsh-history-substring-search
 
 # fish-like autosuggestions

@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Update all asdf-managed tools to their latest version and set as user default when newly installed.
+set -euo pipefail
+
+already_installed_re='is already installed'
+
+mapfile -t plugins < <(asdf plugin list)
+
+if ((${#plugins[@]} == 0)); then
+  echo "No asdf plugins found." >&2
+  exit 0
+fi
+
+echo "Updating ${#plugins[@]} asdf plugin(s)..."
+echo
+
+for plugin in "${plugins[@]}"; do
+  echo "==> ${plugin}"
+
+  version="latest"
+  if [[ "$plugin" == "nodejs" ]]; then
+    asdf cmd nodejs update-nodebuild
+    version="$(asdf cmd nodejs resolve lts)"
+  fi
+
+  # Capture stdout+stderr so we can detect the "already installed" message
+  if ! output=$(asdf install "$plugin" "$version" 2>&1); then
+    echo "    failed to install ${plugin} ${version}:" >&2
+    echo "$output" | sed 's/^/    /' >&2
+    echo
+    continue
+  fi
+
+  echo "$output" | sed 's/^/    /'
+
+  if [[ ! "$output" =~ $already_installed_re ]]; then
+    asdf set -u "$plugin" "$version"
+  fi
+
+  echo
+done
+
+echo "Done."

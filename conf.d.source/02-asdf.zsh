@@ -32,3 +32,5 @@ asdfi() {
     echo "Setting global version of $plugin_name to latest"
     asdf set -u "$plugin_name" latest
 }
+
+export ASDF_NPM_DEFAULT_PACKAGES_FILE="$ZDOTDIR/asdf-default-npm-packages"
