@@ -13,3 +13,6 @@ fi
 
 # Add ./bin to PATH
 export PATH="$PATH:$zshenv_dir/bin"
+
+# opencode
+export PATH=/home/bzeutzheim/.opencode/bin:$PATH
