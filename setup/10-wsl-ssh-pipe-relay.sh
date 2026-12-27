@@ -1,5 +1,9 @@
 #!/bin/bash
 
+if [[ "$(uname -r)" != *microsoft* ]]; then
+  exit 0
+fi
+
 # System service to forward the ssh agent socket from Windows to WSL
 # Source: https://sxda.io/posts/sharing-ssh-agent-wsl/#my-preferred-solution
 
@@ -16,6 +20,8 @@ ListenStream=%t/ssh/ssh-agent.sock
 SocketMode=0600
 DirectoryMode=0700
 Accept=true
+ExecStartPost=/usr/bin/systemctl --user set-environment SSH_AUTH_SOCK=%t/ssh/ssh-agent.sock
+ExecStopPre=/usr/bin/systemctl --user unset-environment SSH_AUTH_SOCK
 
 [Install]
 WantedBy=sockets.target
@@ -42,5 +48,8 @@ EOF
 
 systemctl daemon-reload --user
 systemctl enable --user --now named-pipe-ssh-agent.socket
+# Disable empty WSL ssh-agent so it does not override SSH_AUTH_SOCK for systemd/cursor/bash.
+systemctl --user disable --now ssh-agent.socket ssh-agent.service 2>/dev/null || true
+systemctl --user mask ssh-agent.socket 2>/dev/null || true
 systemctl status --user named-pipe-ssh-agent.socket
 ssh-add -l
